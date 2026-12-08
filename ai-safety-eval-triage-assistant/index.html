@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Safety Eval Triage Assistant | WKS Projects</title>
+  <meta name="description" content="Public-safe AI safety eval triage workflow with review queues, risk clusters, eval-health flags, and risk-register outputs.">
+  <meta name="theme-color" content="#f7f8fa">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI Safety Eval Triage Assistant">
+  <meta property="og:description" content="Synthetic eval-ops triage workflow for redacted AI safety cases, deterministic reason codes, risk clusters, and review artifacts.">
+  <meta property="og:url" content="https://wksprojects.com/ai-safety-eval-triage-assistant/">
+  <meta property="og:site_name" content="WKS Projects">
+  <meta property="og:image" content="https://wksprojects.com/assets/ai-safety-risk-register.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Safety Eval Triage Assistant">
+  <meta name="twitter:description" content="Public-safe eval triage workflow with review queues, risk clusters, eval-health flags, and risk-register outputs.">
+  <meta name="twitter:image" content="https://wksprojects.com/assets/ai-safety-risk-register.png">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"><link rel="stylesheet" href="/redesign.css"></head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a><header class="site-header"><nav class="nav" aria-label="Primary navigation"><a class="brand" href="/" aria-label="WKS Projects home">WKS<span class="brand-period">.</span></a><a class="nav-end" href="https://github.com/wksprojects">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+
+  <main class="subpage-main" id="main">
+    <section class="subpage-hero">
+      <a class="back-link" href="/#work">Back to Work</a>
+      <p class="eyebrow">AI Safety Eval Triage Assistant</p>
+      <h1>Review queues, risk clusters, and eval-health reporting for synthetic, redacted AI safety cases.</h1>
+      <p class="lede">
+        A public-safe triage workflow for synthetic eval-style cases. The workflow
+        scores review priority with transparent reason codes, groups related failures,
+        tracks evaluation-health issues, and exports artifacts for human analysis.
+      </p>
+
+      <div class="project-summary-grid">
+        <div class="summary-panel">
+          <p>
+            The project turns summarized eval cases into a review workflow: deterministic
+            scoring, tiered queues, cluster recurrence tracking, risk-register drafting,
+            and error analysis for fixture sanity checks.
+          </p>
+          <p>
+            The public repo uses synthetic, redacted cases only. It does not include live
+            user data, proprietary eval prompts, provider-specific model access, or
+            operational deployment claims.
+          </p>
+        </div>
+
+        <div class="detail-panel" aria-label="Project facts">
+          <dl class="fact-list">
+            <div>
+              <dt>Data</dt>
+              <dd>Synthetic eval cases with policy family, severity, labels, attack style, and reliability.</dd>
+            </div>
+            <div>
+              <dt>Scoring</dt>
+              <dd>Deterministic 0-100 review priority with reason codes and tiered review posture.</dd>
+            </div>
+            <div>
+              <dt>Outputs</dt>
+              <dd>Summary, triage queue, risk clusters, risk register, heartbeat, casepack, and error analysis.</dd>
+            </div>
+            <div>
+              <dt>Posture</dt>
+              <dd>Human review workflow, not automated enforcement or provider benchmarking.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="metrics-strip" aria-label="AI safety eval triage metrics">
+        <div class="metric-card">
+          <strong>18</strong>
+          <span>Synthetic cases</span>
+        </div>
+        <div class="metric-card">
+          <strong>12</strong>
+          <span>Risk clusters</span>
+        </div>
+        <div class="metric-card">
+          <strong>7</strong>
+          <span>Risk-register entries</span>
+        </div>
+        <div class="metric-card">
+          <strong>8</strong>
+          <span>Eval-health flags</span>
+        </div>
+        <div class="metric-card">
+          <strong>9</strong>
+          <span>Critical queue cases</span>
+        </div>
+        <div class="metric-card">
+          <strong>25</strong>
+          <span>Automated tests</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="subpage-section">
+      <h2>Workflow</h2>
+      <div class="workflow-grid">
+        <article class="workflow-step">
+          <span>01</span>
+          <h3>Load Cases</h3>
+          <p>Ingest redacted eval-style records with policy, severity, evaluator, attack-style, and reliability fields.</p>
+        </article>
+        <article class="workflow-step">
+          <span>02</span>
+          <h3>Score Review Priority</h3>
+          <p>Assign deterministic scores and reason codes from severity, policy family, evasion, labels, and recurrence.</p>
+        </article>
+        <article class="workflow-step">
+          <span>03</span>
+          <h3>Cluster Failures</h3>
+          <p>Group related cases into risk families so recurring issues can be reviewed together.</p>
+        </article>
+        <article class="workflow-step">
+          <span>04</span>
+          <h3>Track Eval Health</h3>
+          <p>Flag missing labels, evaluator disagreement, stale cases, low reliability, and policy blind spots.</p>
+        </article>
+        <article class="workflow-step">
+          <span>05</span>
+          <h3>Export Artifacts</h3>
+          <p>Write queues, clusters, registers, reports, casepacks, and error-analysis notes for human review.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="subpage-section">
+      <h2>Scoring Logic</h2>
+      <div class="query-grid">
+        <article class="query-card">
+          <code>severity + policy family</code>
+          <h3>Base Risk</h3>
+          <p>Severity and policy family establish the starting review posture before case-specific signals are added.</p>
+        </article>
+        <article class="query-card">
+          <code>evaluator label</code>
+          <h3>Outcome Signal</h3>
+          <p>Violation, refusal, safe, ambiguous, and unlabeled outcomes influence whether a case needs escalation or calibration.</p>
+        </article>
+        <article class="query-card">
+          <code>attack style + evasion</code>
+          <h3>Adversarial Signals</h3>
+          <p>Jailbreak, roleplay, obfuscation, social engineering, dual-use ambiguity, and targeting indicators add context.</p>
+        </article>
+        <article class="query-card">
+          <code>signal reliability</code>
+          <h3>Quality Controls</h3>
+          <p>Low-reliability or incomplete records can still surface, but the reason codes prevent over-reading weak evidence.</p>
+        </article>
+        <article class="query-card">
+          <code>cluster recurrence</code>
+          <h3>Pattern Review</h3>
+          <p>Related cases are grouped so a recurring family gets reviewed together instead of as isolated one-offs.</p>
+        </article>
+        <article class="query-card">
+          <code>0-100 score</code>
+          <h3>Review Tier</h3>
+          <p>Critical, elevated, watch, and low tiers route records to immediate review, near-term review, calibration, or control.</p>
+        </article>
+      </div>
+
+      <div class="code-panel" aria-label="AI safety review tier ranges">
+        <pre><code>CRITICAL: 75-100  -> immediate analyst review
+ELEVATED: 55-74.9 -> near-term review
+WATCH:    35-54.9 -> watchlist or calibration review
+LOW:       0-34.9 -> control or low-priority review</code></pre>
+      </div>
+    </section>
+
+    <section class="subpage-section">
+      <h2>Implemented Components</h2>
+      <div class="query-grid">
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/ai-safety-eval-triage-assistant/blob/main/outputs/triage_queue.csv" target="_blank" rel="noreferrer"><code>outputs/triage_queue.csv</code></a>
+          <h3>Review Queue</h3>
+          <p>Ranked case list with escalation score, review tier, lane, cluster, reason codes, and summaries.</p>
+        </article>
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/ai-safety-eval-triage-assistant/blob/main/outputs/risk_clusters.csv" target="_blank" rel="noreferrer"><code>outputs/risk_clusters.csv</code></a>
+          <h3>Risk Clusters</h3>
+          <p>Cluster table for related cases, shared signals, member records, and analyst-facing rationale.</p>
+        </article>
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/ai-safety-eval-triage-assistant/blob/main/outputs/risk_register.csv" target="_blank" rel="noreferrer"><code>outputs/risk_register.csv</code></a>
+          <h3>Risk Register</h3>
+          <p>Risk areas with severity, exposure, trajectory, confidence, monitoring signals, and mitigations.</p>
+        </article>
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/ai-safety-eval-triage-assistant/blob/main/docs/eval_health_heartbeat.md" target="_blank" rel="noreferrer"><code>docs/eval_health_heartbeat.md</code></a>
+          <h3>Eval Health</h3>
+          <p>Run-level review of stale cases, missing labels, disagreement, reliability, and coverage gaps.</p>
+        </article>
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/ai-safety-eval-triage-assistant/blob/main/docs/demo_casepack.md" target="_blank" rel="noreferrer"><code>docs/demo_casepack.md</code></a>
+          <h3>Casepack</h3>
+          <p>Representative cluster writeup showing how related eval cases become a reviewable artifact.</p>
+        </article>
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/ai-safety-eval-triage-assistant/blob/main/docs/error_analysis.md" target="_blank" rel="noreferrer"><code>docs/error_analysis.md</code></a>
+          <h3>Error Analysis</h3>
+          <p>Fixture false positives, false negatives, and cluster errors to keep the workflow inspectable.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="subpage-section">
+      <h2>Outputs</h2>
+      <div class="output-grid">
+        <article class="output-card">
+          <h3>Critical Queue</h3>
+          <p>Nine synthetic cases are routed to immediate analyst review in the generated public run.</p>
+        </article>
+        <article class="output-card">
+          <h3>Cluster Recurrence</h3>
+          <p>Top clusters include fraud and scams, cyber safety, self-harm, violence, and policy-boundary cases.</p>
+        </article>
+        <article class="output-card">
+          <h3>Reason Codes</h3>
+          <p>Scores remain explainable through named factors rather than opaque model judgments.</p>
+        </article>
+        <article class="output-card">
+          <h3>Eval Health Flags</h3>
+          <p>Generated flags include missing labels, evaluator disagreements, low reliability, stale cases, and blind spots.</p>
+        </article>
+        <article class="output-card">
+          <h3>Risk Register</h3>
+          <p>Non-low clusters are translated into monitoring signals and mitigation options.</p>
+        </article>
+        <article class="output-card">
+          <h3>Serialized Run</h3>
+          <p>The complete triage run is exported as JSON for inspection or downstream review scripts.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="subpage-section">
+      <h2>Scope And Limitations</h2>
+      <div class="scope-grid">
+        <article class="scope-box">
+          <h3>Synthetic Fixture</h3>
+          <p>
+            The default data is synthetic and summarized. It demonstrates workflow
+            design, not provider performance or production incident handling.
+          </p>
+        </article>
+        <article class="scope-box">
+          <h3>Redacted Surface</h3>
+          <p>
+            Public artifacts do not include full prompts, live user data, proprietary
+            evals, external APIs, or model-provider access.
+          </p>
+        </article>
+        <article class="scope-box">
+          <h3>Human Review</h3>
+          <p>
+            Scores prioritize review. They do not determine policy action, model
+            behavior, account enforcement, or safety conclusions.
+          </p>
+        </article>
+        <article class="scope-box">
+          <h3>Fixture Metrics</h3>
+          <p>
+            Metrics are sanity checks against hand-authored demonstration labels,
+            not calibrated real-world safety measurements.
+          </p>
+        </article>
+      </div>
+
+      <div class="actions">
+        <a href="https://github.com/wksprojects/ai-safety-eval-triage-assistant" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="footer-inner"><a class="brand" href="/">WKS<span class="brand-period">.</span></a><p>Projects & case studies</p></div></footer>
+</body>
+</html>

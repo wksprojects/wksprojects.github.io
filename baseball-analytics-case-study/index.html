@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Baseball Analytics Case Study | WKS Projects</title>
+  <meta name="description" content="Public-data study of which early hitter signals carry forward: league-wide stability tests, an out-of-sample prospect test, and four Yankees-developed hitters through 2026.">
+  <meta name="theme-color" content="#f7f8fa">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Baseball Analytics Case Study">
+  <meta property="og:description" content="Public-data study of which early hitter signals carry forward: league-wide stability tests, an out-of-sample prospect test, and four Yankees-developed hitters through 2026.">
+  <meta property="og:url" content="https://wksprojects.com/baseball-analytics-case-study/">
+  <meta property="og:site_name" content="WKS Projects">
+  <meta property="og:image" content="https://wksprojects.com/assets/baseball-stability-vs-prediction.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Baseball Analytics Case Study">
+  <meta name="twitter:description" content="Public-data study of which early hitter signals carry forward: league-wide stability tests, an out-of-sample prospect test, and four Yankees-developed hitters through 2026.">
+  <meta name="twitter:image" content="https://wksprojects.com/assets/baseball-stability-vs-prediction.png">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"><link rel="stylesheet" href="/redesign.css"></head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a><header class="site-header"><nav class="nav" aria-label="Primary navigation"><a class="brand" href="/" aria-label="WKS Projects home">WKS<span class="brand-period">.</span></a><a class="nav-end" href="https://github.com/wksprojects">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+
+  <main class="subpage-main" id="main">
+    <section class="subpage-hero">
+      <a class="back-link" href="/#case-studies">Back to Case Studies</a>
+      <p class="eyebrow">Baseball Analytics Case Study</p>
+      <h1>Which early hitter signals carry forward, and which only look like they should.</h1>
+      <p class="lede">
+        A public-data study that tests plate discipline and contact quality league-wide,
+        applies the same tests to a prospect cohort, and describes four Yankees-developed
+        hitters through the 2026 season.
+      </p>
+
+      <div class="project-summary-grid">
+        <div class="summary-panel">
+          <p>
+            Plate discipline is one of the most repeatable things a hitter does, so it is
+            tempting to treat it as a readiness signal. The project tests that idea directly:
+            first across every qualified MLB hitter from 2021 to 2026, then on a 43-player
+            prospect cohort, with every signal measured before the outcome it is tested against.
+          </p>
+          <p>
+            Every number is produced by executed notebooks, and computed wOBA matches Baseball
+            Savant's published values to within .0005 for every qualified hitter in 2021&ndash;2026.
+            The analysis is observational: it tests what predicts what, and does not attribute
+            outcomes to development decisions that public data cannot see.
+          </p>
+        </div>
+
+        <div class="detail-panel" aria-label="Project facts">
+          <dl class="fact-list">
+            <div>
+              <dt>Data</dt>
+              <dd>Statcast pitch data 2020&ndash;2026, FanGraphs team totals 2017&ndash;2026, and MLB Stats API records.</dd>
+            </div>
+            <div>
+              <dt>Methods</dt>
+              <dd>Year-to-year stability, grouped cross-validation, out-of-sample early-window tests, and bootstrap intervals.</dd>
+            </div>
+            <div>
+              <dt>Outputs</dt>
+              <dd>Five executed notebooks, figures, result tables, methodology, and a limitations register.</dd>
+            </div>
+            <div>
+              <dt>Posture</dt>
+              <dd>Descriptive and predictive testing on public data, not a claim about coaching or front-office decisions.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="metrics-strip" aria-label="Baseball analytics case study metrics">
+        <div class="metric-card">
+          <strong>990</strong>
+          <span>Season pairs tested</span>
+        </div>
+        <div class="metric-card">
+          <strong>391</strong>
+          <span>MLB hitters</span>
+        </div>
+        <div class="metric-card">
+          <strong>43</strong>
+          <span>Prospects in cohort</span>
+        </div>
+        <div class="metric-card">
+          <strong>5</strong>
+          <span>Executed notebooks</span>
+        </div>
+        <div class="metric-card">
+          <strong>42</strong>
+          <span>Automated tests</span>
+        </div>
+        <div class="metric-card">
+          <strong>.0005</strong>
+          <span>Max wOBA gap vs. Savant</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="subpage-section">
+      <h2>Workflow</h2>
+      <div class="workflow-grid">
+        <article class="workflow-step">
+          <span>01</span>
+          <h3>Verify The Inputs</h3>
+          <p>Check player IDs, debut dates, and minor-league lines against the MLB Stats API, and validate computed wOBA against Savant.</p>
+        </article>
+        <article class="workflow-step">
+          <span>02</span>
+          <h3>Fix One Outcome</h3>
+          <p>Define success once, in code: wOBA over each player's first 600 MLB plate appearances.</p>
+        </article>
+        <article class="workflow-step">
+          <span>03</span>
+          <h3>Test League-Wide</h3>
+          <p>Measure how stable each metric is and whether it improves a next-season forecast beyond wOBA and xwOBA.</p>
+        </article>
+        <article class="workflow-step">
+          <span>04</span>
+          <h3>Test Out Of Sample</h3>
+          <p>Measure prospect signals in the first 250 MLB PA and test them against the next 600.</p>
+        </article>
+        <article class="workflow-step">
+          <span>05</span>
+          <h3>Describe, Don't Attribute</h3>
+          <p>Report player and team trajectories with official roster context, and state what public data cannot explain.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="subpage-section">
+      <h2>Notebooks</h2>
+      <div class="query-grid">
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/yanks_analytics/blob/main/notebooks/01_cohort_and_outcomes.ipynb" target="_blank" rel="noreferrer"><code>01_cohort_and_outcomes</code></a>
+          <h3>Cohort And Outcomes</h3>
+          <p>The 43-player cohort and one computed outcome, with players short of 600 PA left unlabeled.</p>
+        </article>
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/yanks_analytics/blob/main/notebooks/02_metric_stability.ipynb" target="_blank" rel="noreferrer"><code>02_metric_stability</code></a>
+          <h3>Metric Stability</h3>
+          <p>Year-to-year stability and next-season forecasting across 990 season pairs, plus validation against Savant.</p>
+        </article>
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/yanks_analytics/blob/main/notebooks/03_prospect_early_signals.ipynb" target="_blank" rel="noreferrer"><code>03_prospect_early_signals</code></a>
+          <h3>Prospect Early Signals</h3>
+          <p>First 250 MLB PA against the next 600, and an out-of-sample test of a five-gate readiness checklist.</p>
+        </article>
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/yanks_analytics/blob/main/notebooks/04_yankees_case_study.ipynb" target="_blank" rel="noreferrer"><code>04_yankees_case_study</code></a>
+          <h3>Yankees Case Study</h3>
+          <p>Rice, Volpe, Dominguez, and Peraza: arrival, minor-league lines, MLB seasons, and 2026 roster moves.</p>
+        </article>
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/yanks_analytics/blob/main/notebooks/05_team_baserunning_defense.ipynb" target="_blank" rel="noreferrer"><code>05_team_baserunning_defense</code></a>
+          <h3>Team Baserunning And Defense</h3>
+          <p>Yankees BsR, UBR, wSB, OAA, and DRS with MLB ranks, 2017&ndash;2026.</p>
+        </article>
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/yanks_analytics/blob/main/src/yanks_analytics/features/season.py" target="_blank" rel="noreferrer"><code>features/season.py</code></a>
+          <h3>Metric Definitions</h3>
+          <p>wOBA on the FanGraphs definition, xwOBA, chase, zone contact, and whiff rates, all unit-tested.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="subpage-section">
+      <h2>Findings</h2>
+      <div class="output-grid">
+        <article class="output-card">
+          <h3>Stable Is Not Predictive</h3>
+          <p>Whiff rate repeats year to year at r = .87 and chase at .81, but adding nine discipline metrics to wOBA and xwOBA does not improve a next-season forecast (CV R² .278 to .271).</p>
+        </article>
+        <article class="output-card">
+          <h3>Contact Quality Carries The Forecast</h3>
+          <p>xwOBA predicts next-season wOBA better than wOBA itself (CV R² .278 vs .217); discipline alone explains about 5%.</p>
+        </article>
+        <article class="output-card">
+          <h3>Readiness Gates Did Not Hold</h3>
+          <p>Gates passed in a prospect's first 250 MLB PA showed no positive link to wOBA over the next 600 (&rho; = &minus;.18, 95% CI &minus;.51 to .18, n = 35).</p>
+        </article>
+        <article class="output-card">
+          <h3>Ben Rice</h3>
+          <p>His .338 xwOBA ran well ahead of a .269 wOBA in his 2024 debut; his wOBA then rose to .358 and .384, and he made the 2026 All-Star team.</p>
+        </article>
+        <article class="output-card">
+          <h3>Volpe And Dominguez</h3>
+          <p>Volpe's wOBA has held between .286 and .297 in all four seasons despite a lower chase rate since 2025. Dominguez's sample is still short and was interrupted in 2026.</p>
+        </article>
+        <article class="output-card">
+          <h3>Team Baserunning</h3>
+          <p>BsR fell from +7.5 (7th, 2017) to &minus;17.1 (30th, 2024), mostly through UBR, then recovered to +3.7 (12th) in 2026.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="subpage-section">
+      <h2>Scope And Limitations</h2>
+      <div class="scope-grid">
+        <article class="scope-box">
+          <h3>Hand-Picked Cohort</h3>
+          <p>
+            The 43 prospects were chosen by hand, with three to six per organization,
+            so the project does not compare or rank organizations.
+          </p>
+        </article>
+        <article class="scope-box">
+          <h3>Small Samples</h3>
+          <p>
+            Prospect tests rest on 35 players. Intervals are reported, and a null result
+            means "not supported," not "proven irrelevant."
+          </p>
+        </article>
+        <article class="scope-box">
+          <h3>Descriptive, Not Causal</h3>
+          <p>
+            Public data does not show health, coaching plans, or internal evaluations,
+            so trajectories are described rather than attributed.
+          </p>
+        </article>
+        <article class="scope-box">
+          <h3>Metric Systems Disagree</h3>
+          <p>
+            OAA and DRS correlate at r = .61 across 300 team-seasons, so defensive
+            statements cite both.
+          </p>
+        </article>
+      </div>
+
+      <div class="actions">
+        <a href="https://github.com/wksprojects/yanks_analytics" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="footer-inner"><a class="brand" href="/">WKS<span class="brand-period">.</span></a><p>Projects & case studies</p></div></footer>
+</body>
+</html>

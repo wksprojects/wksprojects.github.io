@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Protective Intelligence Assistant | WKS Projects</title>
+  <meta name="description" content="Protective-intelligence analyst workflow for OSINT intake, source review, entity extraction, correlation, scoring, and casepack generation.">
+  <meta name="theme-color" content="#f7f8fa">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Protective Intelligence Assistant">
+  <meta property="og:description" content="Protective-intelligence workflow with real public travel-advisory outputs, explainable scoring, cross-domain threading, and analyst-ready artifacts.">
+  <meta property="og:url" content="https://wksprojects.com/protective-intelligence-assistant/">
+  <meta property="og:site_name" content="WKS Projects">
+  <meta property="og:image" content="https://wksprojects.com/assets/protective-intelligence.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Protective Intelligence Assistant">
+  <meta name="twitter:description" content="Protective-intelligence workflow with real public travel-advisory outputs, explainable scoring, cross-domain threading, and analyst-ready artifacts.">
+  <meta name="twitter:image" content="https://wksprojects.com/assets/protective-intelligence.png">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"><link rel="stylesheet" href="/redesign.css"></head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a><header class="site-header"><nav class="nav" aria-label="Primary navigation"><a class="brand" href="/" aria-label="WKS Projects home">WKS<span class="brand-period">.</span></a><a class="nav-end" href="https://github.com/wksprojects">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+
+  <main class="subpage-main" id="main">
+    <section class="subpage-hero">
+      <a class="back-link" href="/#work">Back to Work</a>
+      <p class="eyebrow">Protective Intelligence Assistant</p>
+      <h1>Analyst workflow for protective intelligence, cross-domain triage, and casepack generation.</h1>
+      <p class="lede">
+        A public-safe workflow for ingesting public signals, extracting entities, linking
+        related activity into investigation threads, scoring risk with reason codes, and producing
+        reviewable outputs.
+      </p>
+
+      <div class="project-summary-grid">
+        <div class="summary-panel">
+          <p>
+            The project translates protective-intelligence workflow concepts into inspectable analyst artifacts:
+            requirements-driven collection, source evaluation, entity extraction, correlation,
+            risk scoring, uncertainty handling, and analyst-ready dissemination.
+          </p>
+          <p>
+            The public repo uses synthetic fixtures for sensitive domains and an official public
+            RSS companion case study for travel-risk review. That keeps the workflow inspectable
+            without exposing private data or implying live protective operations.
+          </p>
+        </div>
+
+        <div class="detail-panel" aria-label="Project facts">
+          <dl class="fact-list">
+            <div>
+              <dt>Data</dt>
+              <dd>Synthetic fixtures plus 240 official public RSS rows from State Department and CDC feeds.</dd>
+            </div>
+            <div>
+              <dt>Techniques</dt>
+              <dd>Entity extraction, source weighting, graph-style threading, scoring, uncertainty intervals.</dd>
+            </div>
+            <div>
+              <dt>Outputs</dt>
+              <dd>Daily reports, travel briefs, SITREPs, casepacks, and JSON review queues.</dd>
+            </div>
+            <div>
+              <dt>Posture</dt>
+              <dd>Analyst review support, not autonomous enforcement or production protection.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="metrics-strip" aria-label="Fixture benchmark and project metrics">
+        <div class="metric-card">
+          <strong>240</strong>
+          <span>Public RSS rows</span>
+        </div>
+        <div class="metric-card">
+          <strong>149</strong>
+          <span>Queued public items</span>
+        </div>
+        <div class="metric-card">
+          <strong>0.875</strong>
+          <span>Correlation fixture eval F1</span>
+        </div>
+        <div class="metric-card">
+          <strong>1.000</strong>
+          <span>Insider fixture eval F1</span>
+        </div>
+        <div class="metric-card">
+          <strong>0.889</strong>
+          <span>Supply-chain fixture eval F1</span>
+        </div>
+        <div class="metric-card">
+          <strong>352</strong>
+          <span>Automated tests</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="subpage-section">
+      <h2>Workflow</h2>
+      <div class="workflow-grid">
+        <article class="workflow-step">
+          <span>01</span>
+          <h3>Set Requirements</h3>
+          <p>Define watchlist terms, protected locations, people of interest, event calendars, and collection priorities.</p>
+        </article>
+        <article class="workflow-step">
+          <span>02</span>
+          <h3>Collect And Normalize</h3>
+          <p>Ingest public-source and fixture signals, deduplicate records, extract entities, and preserve source context.</p>
+        </article>
+        <article class="workflow-step">
+          <span>03</span>
+          <h3>Correlate Threads</h3>
+          <p>Link related activity with pair evidence, reason codes, shared entities, and temporal proximity.</p>
+        </article>
+        <article class="workflow-step">
+          <span>04</span>
+          <h3>Score Risk</h3>
+          <p>Apply transparent scoring for operational risk, behavioral threat indicators, insider risk, and vendor exposure.</p>
+        </article>
+        <article class="workflow-step">
+          <span>05</span>
+          <h3>Produce Outputs</h3>
+          <p>Generate casepacks, SITREPs, travel briefs, daily reports, and review queues for human assessment.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="subpage-section">
+      <h2>Implemented Components</h2>
+      <div class="query-grid">
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/protective-intelligence-assistant/blob/main/analytics/soi_threads.py" target="_blank" rel="noreferrer"><code>analytics/soi_threads.py</code></a>
+          <h3>Investigation Threading</h3>
+          <p>Weighted pair-link model with explicit evidence for why alerts belong in the same subject thread.</p>
+        </article>
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/protective-intelligence-assistant/blob/main/analytics/risk_scoring.py" target="_blank" rel="noreferrer"><code>analytics/risk_scoring.py</code></a>
+          <h3>Operational Risk</h3>
+          <p>Explainable scoring using source credibility, keyword weights, recency, frequency, and context.</p>
+        </article>
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/protective-intelligence-assistant/blob/main/analytics/behavioral_assessment.py" target="_blank" rel="noreferrer"><code>analytics/behavioral_assessment.py</code></a>
+          <h3>Behavioral Assessment</h3>
+          <p>TRAP-18-informed and pathway-to-violence indicators adapted for triage, not clinical judgment.</p>
+        </article>
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/protective-intelligence-assistant/blob/main/analytics/insider_risk.py" target="_blank" rel="noreferrer"><code>analytics/insider_risk.py</code></a>
+          <h3>Insider Risk Fixtures</h3>
+          <p>Fixture telemetry for access deviation, data movement, physical/logical mismatch, and temporal anomalies.</p>
+        </article>
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/protective-intelligence-assistant/blob/main/analytics/supply_chain_risk.py" target="_blank" rel="noreferrer"><code>analytics/supply_chain_risk.py</code></a>
+          <h3>Vendor Exposure</h3>
+          <p>Risk decomposition across geography, concentration, privilege scope, data sensitivity, and compliance posture.</p>
+        </article>
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/protective-intelligence-assistant/blob/main/analytics/intelligence_report.py" target="_blank" rel="noreferrer"><code>analytics/intelligence_report.py</code></a>
+          <h3>Analyst Reporting</h3>
+          <p>Markdown outputs for daily reporting, travel briefs, SITREPs, and investigation casepacks.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="subpage-section">
+      <h2>What To Inspect</h2>
+      <div class="query-grid">
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/protective-intelligence-assistant/blob/main/docs/sample_casepack.md" target="_blank" rel="noreferrer"><code>docs/sample_casepack.md</code></a>
+          <h3>Detection To Casepack</h3>
+          <p>Shows how alerts become a thread, what evidence links them, and how disposition and controls are documented.</p>
+        </article>
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/protective-intelligence-assistant/blob/main/docs/incident_thread_casepack.md" target="_blank" rel="noreferrer"><code>docs/incident_thread_casepack.md</code></a>
+          <h3>Cross-Domain Thread</h3>
+          <p>Demonstrates convergence across insider, vendor, cyber, physical, and public-source style signals.</p>
+        </article>
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/protective-intelligence-assistant/blob/main/outputs/review_queue.csv" target="_blank" rel="noreferrer"><code>outputs/review_queue.csv</code></a>
+          <h3>Review Queue</h3>
+          <p>Priority-ranked records with confidence, next action, source context, and human-review posture.</p>
+        </article>
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/protective-intelligence-assistant/blob/main/docs/public_travel_advisory_case_study.md" target="_blank" rel="noreferrer"><code>docs/public_travel_advisory_case_study.md</code></a>
+          <h3>Public Data Case Study</h3>
+          <p>Official State Department and CDC RSS rows turned into a travel-risk review queue and rollup.</p>
+        </article>
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/protective-intelligence-assistant/blob/main/outputs/public_travel_advisory_review_queue.csv" target="_blank" rel="noreferrer"><code>outputs/public_travel_advisory_review_queue.csv</code></a>
+          <h3>Public Review Queue</h3>
+          <p>Critical, high, and medium travel-risk items with source, level, score, reason terms, and next action.</p>
+        </article>
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/protective-intelligence-assistant/blob/main/docs/correlation_eval.md" target="_blank" rel="noreferrer"><code>docs/correlation_eval.md</code></a>
+          <h3>Correlation Evaluation</h3>
+          <p>Hand-labeled convergence scenarios used to sanity-check the thread-linking logic and reason codes.</p>
+        </article>
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/protective-intelligence-assistant/tree/main/docs/screenshots" target="_blank" rel="noreferrer"><code>docs/screenshots/</code></a>
+          <h3>Screenshots And Endpoint Evidence</h3>
+          <p>Screenshots plus endpoint snapshots for insider, supply-chain, and investigation-queue outputs.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="subpage-section">
+      <h2>Outputs</h2>
+      <div class="output-grid">
+        <article class="output-card">
+          <h3>Casepack</h3>
+          <p>Thread summary, reason codes, evidence, timeline, disposition, and recommended controls.</p>
+        </article>
+        <article class="output-card">
+          <h3>Travel Brief</h3>
+          <p>Location-aware risk summary for a protected movement or trip scenario.</p>
+        </article>
+        <article class="output-card">
+          <h3>SITREP</h3>
+          <p>Short operational update designed for decision-makers who need the current picture quickly.</p>
+        </article>
+        <article class="output-card">
+          <h3>Daily Report</h3>
+          <p>Recurring summary of priority items, source health, notable changes, and triage posture.</p>
+        </article>
+        <article class="output-card">
+          <h3>Review Queue</h3>
+          <p>Prioritized alerts with reason-coded scoring and fields suitable for analyst review.</p>
+        </article>
+        <article class="output-card">
+          <h3>Structured Outputs</h3>
+          <p>Endpoint snapshots make insider, supply-chain, and investigation queue outputs inspectable.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="subpage-section">
+      <h2>Scope And Limitations</h2>
+      <div class="scope-grid">
+        <article class="scope-box">
+          <h3>Data Boundary</h3>
+          <p>
+            Public artifacts combine official public RSS rows for travel-risk triage with
+            synthetic fixtures for sensitive insider, vendor, and threat-correlation domains.
+          </p>
+        </article>
+        <article class="scope-box">
+          <h3>Public-Safe</h3>
+          <p>
+            No private protectee data, live sensitive collection, confidential source reporting, or
+            real insider telemetry is included in the public repo.
+          </p>
+        </article>
+        <article class="scope-box">
+          <h3>Human Review</h3>
+          <p>
+            Scores and threads prioritize review. They do not establish threat, intent, culpability,
+            or a required operational response.
+          </p>
+        </article>
+        <article class="scope-box">
+          <h3>Validation Boundary</h3>
+          <p>
+            Public-data scores are triage aids for review priority. They do not establish a
+            specific threat to a person, organization, route, or event.
+          </p>
+        </article>
+      </div>
+
+      <div class="actions">
+        <a href="https://github.com/wksprojects/protective-intelligence-assistant" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="footer-inner"><a class="brand" href="/">WKS<span class="brand-period">.</span></a><p>Projects & case studies</p></div></footer>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blockchain Wallet Triage Case Study | WKS Projects</title>
+  <meta name="description" content="Public-data blockchain wallet triage case study with transaction-flow review, conservative clustering assumptions, risk flags, reason codes, confidence levels, and analyst limitations.">
+  <meta name="theme-color" content="#f7f8fa">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Blockchain Wallet Triage Case Study">
+  <meta property="og:description" content="Public-data blockchain wallet triage case study with transaction-flow review, conservative clustering assumptions, risk flags, reason codes, confidence levels, and analyst limitations.">
+  <meta property="og:url" content="https://wksprojects.com/blockchain-wallet-triage-case-study/">
+  <meta property="og:site_name" content="WKS Projects">
+  <meta property="og:image" content="https://wksprojects.com/assets/blockchain-flow-network-og.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Blockchain Wallet Triage Case Study">
+  <meta name="twitter:description" content="Public-data blockchain wallet triage case study with transaction-flow review, conservative clustering assumptions, risk flags, reason codes, confidence levels, and analyst limitations.">
+  <meta name="twitter:image" content="https://wksprojects.com/assets/blockchain-flow-network-og.png">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"><link rel="stylesheet" href="/redesign.css"></head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a><header class="site-header"><nav class="nav" aria-label="Primary navigation"><a class="brand" href="/" aria-label="WKS Projects home">WKS<span class="brand-period">.</span></a><a class="nav-end" href="https://github.com/wksprojects">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+
+  <main class="subpage-main" id="main">
+    <section class="subpage-section compact-project-intro">
+      <a class="back-link" href="/#case-studies">Back to Case Studies</a>
+      <p class="eyebrow">Blockchain Wallet Triage Case Study</p>
+      <h1>Public-data wallet triage with transaction-flow review and analyst limitations.</h1>
+      <p class="lede">
+        What can be triaged from public Bitcoin data, and what cannot be concluded
+        without additional enrichment.
+      </p>
+
+      <div class="project-summary-grid">
+        <div class="summary-panel">
+          <p>
+            The case study reviews a compact sample of Bitcoin wallets listed in a public
+            FBI statement about the Harmony Horizon Bridge theft, using public mempool.space
+            transaction snapshots. It separates observed
+            transaction facts from analyst interpretation and keeps clustering claims conservative.
+          </p>
+          <p>
+            The output is a reproducible analyst artifact: review queue, memo, flow edges,
+            network visualization, clustering indicators, methodology, and limitations.
+          </p>
+        </div>
+
+        <div class="detail-panel" aria-label="Project facts">
+          <dl class="fact-list">
+            <div>
+              <dt>Data</dt>
+              <dd>Public Bitcoin transaction snapshots and public FBI wallet context.</dd>
+            </div>
+            <div>
+              <dt>Artifacts</dt>
+              <dd>Analyst memo, transaction review queue, flow visualization, and methodology docs.</dd>
+            </div>
+            <div>
+              <dt>Signals</dt>
+              <dd>Transaction flows, next-hop review, co-spend indicators, risk flags, and reason codes.</dd>
+            </div>
+            <div>
+              <dt>Boundary</dt>
+              <dd>Review-prioritization artifact, not personal attribution, cashout proof, or enforcement finding.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="metrics-strip" aria-label="Blockchain wallet triage metrics">
+        <div class="metric-card">
+          <strong>8</strong>
+          <span>FBI-listed sample wallets</span>
+        </div>
+        <div class="metric-card">
+          <strong>144</strong>
+          <span>Review-queue rows</span>
+        </div>
+        <div class="metric-card">
+          <strong>98</strong>
+          <span>Rows at or above 10 BTC</span>
+        </div>
+        <div class="metric-card">
+          <strong>18</strong>
+          <span>Next-hop onward rows</span>
+        </div>
+        <div class="metric-card">
+          <strong>9</strong>
+          <span>Reason codes</span>
+        </div>
+        <div class="metric-card">
+          <strong>2</strong>
+          <span>Cluster indicators</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="subpage-section">
+      <h2>Workflow</h2>
+      <div class="workflow-grid">
+        <article class="workflow-step">
+          <span>01</span>
+          <h3>Set Wallet Scope</h3>
+          <p>Use a compact sample of public seed-wallet context and document why the scope is intentionally limited.</p>
+        </article>
+        <article class="workflow-step">
+          <span>02</span>
+          <h3>Load Public Transactions</h3>
+          <p>Parse public Bitcoin transaction snapshots into reproducible review rows.</p>
+        </article>
+        <article class="workflow-step">
+          <span>03</span>
+          <h3>Trace Flows</h3>
+          <p>Review inflows, seed-wallet outflows, next-hop movement, and high-value rows without over-reading ownership.</p>
+        </article>
+        <article class="workflow-step">
+          <span>04</span>
+          <h3>Flag Review Leads</h3>
+          <p>Assign risk flags, reason codes, and confidence levels for triage, clustering clues, and follow-up review.</p>
+        </article>
+        <article class="workflow-step">
+          <span>05</span>
+          <h3>Document Limits</h3>
+          <p>Separate observed public-chain facts from attribution limits, exchange ambiguity, off-chain gaps, and cashout uncertainty.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="subpage-section">
+      <h2>What To Inspect</h2>
+      <div class="query-grid">
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/blockchain-wallet-triage-case-study/blob/main/outputs/analyst_summary.md" target="_blank" rel="noreferrer"><code>outputs/analyst_summary.md</code></a>
+          <h3>Analyst Summary</h3>
+          <p>Memo with observed facts, review priorities, interpretation boundaries, and cannot-conclude notes.</p>
+        </article>
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/blockchain-wallet-triage-case-study/blob/main/outputs/transaction_review_queue.csv" target="_blank" rel="noreferrer"><code>outputs/transaction_review_queue.csv</code></a>
+          <h3>Transaction Review Queue</h3>
+          <p>Wallet, counterparty, direction, value, timestamp, risk flags, reason codes, and confidence fields.</p>
+        </article>
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/blockchain-wallet-triage-case-study/blob/main/docs/methodology.md" target="_blank" rel="noreferrer"><code>docs/methodology.md</code></a>
+          <h3>Methodology</h3>
+          <p>Workflow notes for transaction parsing, review logic, clustering assumptions, and artifact generation.</p>
+        </article>
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/blockchain-wallet-triage-case-study/blob/main/docs/assumptions_limitations.md" target="_blank" rel="noreferrer"><code>docs/assumptions_limitations.md</code></a>
+          <h3>Assumptions And Limitations</h3>
+          <p>Attribution, visibility, exchange, mixer, bridge, off-chain, and public-label limitations.</p>
+        </article>
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/blockchain-wallet-triage-case-study/blob/main/outputs/flow_network.svg" target="_blank" rel="noreferrer"><code>outputs/flow_network.svg</code></a>
+          <h3>Flow Visualization</h3>
+          <p>Simple transaction-flow visualization generated from public-chain observations in the review queue.</p>
+        </article>
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/blockchain-wallet-triage-case-study/blob/main/docs/data_sources.md" target="_blank" rel="noreferrer"><code>docs/data_sources.md</code></a>
+          <h3>Data Sources</h3>
+          <p>Public source links, snapshot notes, and reproduction details for the case-study inputs.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="subpage-section">
+      <h2>Review Signals</h2>
+      <div class="output-grid">
+        <article class="output-card">
+          <h3>Transaction Flow</h3>
+          <p>Inflow, seed-wallet outflow, and next-hop rows are reviewed as observable public-chain facts.</p>
+        </article>
+        <article class="output-card">
+          <h3>Conservative Clustering</h3>
+          <p>Recurring upstream/change-like patterns and co-spend clues are labeled as review leads, not identity proof.</p>
+        </article>
+        <article class="output-card">
+          <h3>Reason Codes</h3>
+          <p>Review rows carry reason codes for high-value movement, sampled-wallet exposure, next-hop chaining, and cluster clues.</p>
+        </article>
+        <article class="output-card">
+          <h3>Confidence Levels</h3>
+          <p>Signals distinguish high-confidence transaction facts from medium-confidence behavioral interpretations.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="subpage-section">
+      <h2>Scope And Limitations</h2>
+      <div class="scope-grid">
+        <article class="scope-box">
+          <h3>Public Labels</h3>
+          <p>
+            Public wallet context is used for seed-wallet labeling. Unlabeled counterparties
+            are not assigned named-service, personal, or cashout attribution.
+          </p>
+        </article>
+        <article class="scope-box">
+          <h3>Review Queue</h3>
+          <p>
+            Scores and reason codes prioritize analyst review. They do not establish criminality,
+            ownership, beneficiary identity, or an enforcement conclusion.
+          </p>
+        </article>
+        <article class="scope-box">
+          <h3>Public-Chain Boundary</h3>
+          <p>
+            Bitcoin transaction data cannot show off-chain intent, exchange account ownership,
+            internal exchange ledger movement, or final beneficiary identity.
+          </p>
+        </article>
+        <article class="scope-box">
+          <h3>Reproducibility</h3>
+          <p>
+            The repository includes the analysis script, notebook, input snapshots, generated
+            outputs, and source notes needed to inspect the workflow.
+          </p>
+        </article>
+      </div>
+
+      <div class="actions">
+        <a href="https://github.com/wksprojects/blockchain-wallet-triage-case-study" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="footer-inner"><a class="brand" href="/">WKS<span class="brand-period">.</span></a><p>Projects & case studies</p></div></footer>
+</body>
+</html>

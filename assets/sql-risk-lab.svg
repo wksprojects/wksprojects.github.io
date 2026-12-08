@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-labelledby="title desc">
+  <title id="title">SQL Risk Lab thumbnail</title>
+  <desc id="desc">A compact artifact view showing a SQL query, risk review metrics, and queued review rows.</desc>
+  <defs>
+    <linearGradient id="paper" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#f0eadf"/>
+      <stop offset="1" stop-color="#d2ddd5"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#182221"/>
+      <stop offset="1" stop-color="#263332"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="600" fill="url(#paper)"/>
+  <rect x="72" y="68" width="816" height="464" rx="16" fill="#f8f4ea" stroke="#bec9c1" stroke-width="2"/>
+  <rect x="72" y="68" width="816" height="72" rx="16" fill="#182221"/>
+  <path d="M72 124h816v16H72z" fill="#182221"/>
+  <circle cx="114" cy="104" r="8" fill="#a45f38"/>
+  <circle cx="140" cy="104" r="8" fill="#b98234"/>
+  <circle cx="166" cy="104" r="8" fill="#335f57"/>
+  <text x="728" y="111" fill="#f3ecdc" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700">PostgreSQL</text>
+  <text x="104" y="186" fill="#335f57" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800">review_queue_triage.sql</text>
+  <rect x="104" y="212" width="356" height="214" rx="10" fill="url(#ink)"/>
+  <text x="128" y="254" fill="#b98234" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17">SELECT</text>
+  <text x="196" y="254" fill="#f3ecdc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17">asset_id, account_id,</text>
+  <text x="128" y="286" fill="#f3ecdc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17">risk_score, risk_flags</text>
+  <text x="128" y="318" fill="#b98234" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17">FROM</text>
+  <text x="178" y="318" fill="#f3ecdc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17">review_queue</text>
+  <text x="128" y="350" fill="#b98234" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17">WHERE</text>
+  <text x="190" y="350" fill="#f3ecdc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17">priority IN ('critical','high')</text>
+  <text x="128" y="382" fill="#b98234" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17">ORDER BY</text>
+  <text x="222" y="382" fill="#f3ecdc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17">risk_score DESC;</text>
+  <rect x="500" y="212" width="116" height="78" rx="10" fill="#dfe5de" stroke="#bec9c1"/>
+  <text x="526" y="246" fill="#161a1d" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="800">8,349</text>
+  <text x="526" y="270" fill="#53605e" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700">queued</text>
+  <rect x="634" y="212" width="116" height="78" rx="10" fill="#eaded0" stroke="#d4c3b4"/>
+  <text x="674" y="246" fill="#161a1d" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="800">18</text>
+  <text x="666" y="270" fill="#53605e" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700">critical</text>
+  <rect x="768" y="212" width="80" height="78" rx="10" fill="#dfe5de" stroke="#bec9c1"/>
+  <text x="794" y="246" fill="#161a1d" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="800">15</text>
+  <text x="786" y="270" fill="#53605e" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700">queries</text>
+  <rect x="500" y="320" width="348" height="42" rx="8" fill="#182221"/>
+  <text x="522" y="346" fill="#f3ecdc" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700">ship / activate mismatch</text>
+  <rect x="766" y="329" width="60" height="24" rx="12" fill="#a45f38"/>
+  <text x="780" y="346" fill="#f8f4ea" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="800">HIGH</text>
+  <rect x="500" y="376" width="348" height="42" rx="8" fill="#dfe5de" stroke="#bec9c1"/>
+  <text x="522" y="402" fill="#161a1d" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700">shared identifier cluster</text>
+  <rect x="766" y="385" width="60" height="24" rx="12" fill="#335f57"/>
+  <text x="781" y="402" fill="#f8f4ea" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="800">FLAG</text>
+  <rect x="500" y="432" width="348" height="42" rx="8" fill="#dfe5de" stroke="#bec9c1"/>
+  <text x="522" y="458" fill="#161a1d" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700">rapid asset transfer</text>
+  <rect x="766" y="441" width="60" height="24" rx="12" fill="#335f57"/>
+  <text x="781" y="458" fill="#f8f4ea" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="800">FLAG</text>
+  <line x1="104" y1="462" x2="848" y2="462" stroke="#bec9c1" stroke-width="2"/>
+  <text x="104" y="498" fill="#53605e" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700">Synthetic lab + public Olist marketplace case study</text>
+</svg>

@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Drinker's Index — Berg's Whiskey Ratings</title>
+<meta name="description" content="Berg's whiskey scores across bourbon, rye, single malt, and beyond. Tiers descend; within each tier, price ascends.">
+<meta name="theme-color" content="#0d0907">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="A Drinker's Index — Berg's Whiskey Ratings">
+<meta property="og:description" content="One drinker's scores across bourbon, rye, single malt, and beyond.">
+<meta property="og:url" content="https://wksprojects.com/whiskey/">
+<meta property="og:site_name" content="A Drinker's Index">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A Drinker's Index — Berg's Whiskey Ratings">
+<meta name="twitter:description" content="One drinker's scores across bourbon, rye, single malt, and beyond.">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%F0%9F%A5%83</text></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0907;
+    --bg-elev: #15100c;
+    --bg-card: #1a130e;
+    --ink: #f2e6d4;
+    --ink-dim: #a89680;
+    --ink-faint: #5c4d3e;
+    --amber: #d4a24a;
+    --amber-bright: #f2c068;
+    --copper: #b8703a;
+    --rule: #2a2019;
+    --value: #8fb84e;
+    --shadow: 0 1px 0 rgba(255,220,160,0.04) inset, 0 20px 40px rgba(0,0,0,0.4);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Manrope', sans-serif;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  body {
+    background-image:
+      radial-gradient(ellipse 80% 60% at 50% -10%, rgba(212, 162, 74, 0.08), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 100% 50%, rgba(184, 112, 58, 0.04), transparent 70%);
+    background-attachment: fixed;
+  }
+
+  .grain {
+    position: fixed; inset: 0;
+    pointer-events: none;
+    opacity: 0.4;
+    z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.05 0 0 0 0 0.04 0 0 0 0 0.03 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 24px 120px;
+    position: relative;
+    z-index: 2;
+  }
+
+  header {
+    margin-bottom: 48px;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 32px;
+  }
+
+  .eyebrow {
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(48px, 8vw, 88px);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--amber-bright);
+    font-weight: 400;
+  }
+
+  .subtitle {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: var(--ink-dim);
+    margin-top: 16px;
+    max-width: 560px;
+    line-height: 1.5;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: center;
+    padding: 20px 0;
+    margin-bottom: 32px;
+    border-bottom: 1px solid var(--rule);
+    position: sticky;
+    top: 0;
+    background: rgba(13, 9, 7, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 10;
+    margin-left: -24px;
+    margin-right: -24px;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .control-group {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+
+  .control-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-right: 8px;
+  }
+
+  .chip {
+    background: transparent;
+    border: 1px solid var(--rule);
+    color: var(--ink-dim);
+    padding: 6px 12px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    border-radius: 999px;
+    transition: all 0.18s ease;
+  }
+
+  .chip:hover {
+    color: var(--ink);
+    border-color: var(--ink-faint);
+  }
+
+  .chip.active {
+    background: var(--amber);
+    border-color: var(--amber);
+    color: var(--bg);
+    font-weight: 600;
+  }
+
+  .search {
+    flex: 1;
+    min-width: 180px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink);
+    padding: 8px 0;
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.18s ease;
+  }
+
+  .search:focus {
+    border-bottom-color: var(--amber);
+  }
+
+  .search::placeholder {
+    color: var(--ink-faint);
+    font-style: italic;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .tier-section {
+    margin-bottom: 56px;
+  }
+
+  .tier-section.hidden { display: none; }
+
+  .tier-header {
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .tier-score {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: 72px;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--amber-bright);
+  }
+
+  .tier-score.half { color: var(--copper); }
+  .tier-score.low { color: var(--ink-faint); }
+
+  .tier-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .tier-label {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 20px;
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  .tier-count {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .bottles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+
+  .bottle {
+    background: var(--bg-elev);
+    padding: 18px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    transition: background 0.2s ease;
+    position: relative;
+  }
+
+  .bottle:hover {
+    background: var(--bg-card);
+  }
+
+  .bottle.hidden { display: none; }
+
+  .bottle-main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .bottle-name {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.25;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    margin-bottom: 6px;
+  }
+
+  .bottle-tags {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .category {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    font-weight: 500;
+  }
+
+  .value-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--value);
+    font-weight: 700;
+    padding: 2px 6px;
+    border: 1px solid var(--value);
+    border-radius: 2px;
+  }
+
+  .fav-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--amber-bright);
+    font-weight: 700;
+    padding: 2px 6px;
+    border: 1px solid var(--amber);
+    border-radius: 2px;
+  }
+
+  .chip[data-filter="favorite"].active {
+    background: var(--amber-bright);
+    border-color: var(--amber-bright);
+  }
+
+  .bottle-price {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 20px;
+    color: var(--amber);
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  .bottle-price .mp {
+    font-size: 12px;
+    color: var(--ink-faint);
+    font-style: italic;
+  }
+
+  .bottle-price .handle {
+    display: block;
+    font-size: 10px;
+    color: var(--ink-faint);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-family: 'Manrope', sans-serif;
+    text-align: right;
+    margin-top: 2px;
+  }
+
+  .legend {
+    margin-top: 40px;
+    padding: 24px;
+    background: var(--bg-elev);
+    border: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--ink-dim);
+    line-height: 1.6;
+  }
+
+  .legend strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .legend-value {
+    color: var(--value);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    font-size: 10px;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border: 1px solid var(--value);
+    border-radius: 2px;
+    margin: 0 2px;
+  }
+
+  .legend-fav {
+    color: var(--amber-bright);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    font-size: 10px;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border: 1px solid var(--amber);
+    border-radius: 2px;
+    margin: 0 2px;
+  }
+
+  footer {
+    margin-top: 80px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-faint);
+    letter-spacing: 0.1em;
+  }
+
+  .empty {
+    text-align: center;
+    padding: 80px 20px;
+    color: var(--ink-faint);
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 18px;
+  }
+
+  @media (max-width: 640px) {
+    .page { padding: 40px 16px 80px; }
+    .controls {
+      margin-left: -16px;
+      margin-right: -16px;
+      padding-left: 16px;
+      padding-right: 16px;
+      gap: 16px;
+    }
+    .tier-score { font-size: 56px; }
+    .bottles { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<div class="page">
+  <header>
+    <div class="eyebrow">— A Drinker's Index —</div>
+    <h1>Whiskey, <em>rated</em>.</h1>
+    <p class="subtitle">Berg's whiskey scores across bourbon, rye, single malt, and beyond. Tiers descend; within each tier, price ascends. Value marks flag sharp buys for their grade.</p>
+  </header>
+
+  <div class="controls">
+    <div class="control-group" role="group" aria-label="Category">
+      <span class="control-label">Category</span>
+      <button class="chip active" type="button" aria-pressed="true" data-filter="category" data-value="all">All</button>
+      <button class="chip" type="button" aria-pressed="false" data-filter="category" data-value="Bourbon">Bourbon</button>
+      <button class="chip" type="button" aria-pressed="false" data-filter="category" data-value="Rye">Rye</button>
+      <button class="chip" type="button" aria-pressed="false" data-filter="category" data-value="Single Malt">Single Malt</button>
+      <button class="chip" type="button" aria-pressed="false" data-filter="category" data-value="Japanese">Japanese</button>
+      <button class="chip" type="button" aria-pressed="false" data-filter="category" data-value="Blends">Blends</button>
+    </div>
+    <div class="control-group" role="group" aria-label="Display options">
+      <span class="control-label">Show</span>
+      <button class="chip" type="button" aria-pressed="false" data-filter="favorite" data-value="true">★ Favorites</button>
+    </div>
+    <input type="text" class="search" placeholder="Search by name…" id="search" aria-label="Search bottles by name">
+  </div>
+
+  <p class="sr-only" id="filter-status" role="status" aria-live="polite"></p>
+
+  <div id="tier-list"></div>
+
+  <div class="legend">
+    <strong>How to read this.</strong> Scores run 6 → 10 in half-steps. <strong>7.5s are still worthy buys; 7 and below aren't personally recommended.</strong> Value matters throughout — especially in half-tiers and at the low end. The <span class="legend-value">value</span> tag flags bottles priced in the bottom quartile of their tier. The <span class="legend-fav">★ favorite</span> tag marks bottles on repeat rotation.
+  </div>
+
+  <footer>wksprojects.com/whiskey · tasting notes by Berg</footer>
+</div>
+
+<script>
+const DATA = [
+  // Tier 10
+  { name: "Henry McKenna", price: 56, tier: 10, category: "Bourbon", favorite: true },
+
+  // Tier 9
+  { name: "E.H. Taylor Small Batch", price: 70, tier: 9, category: "Bourbon", favorite: true },
+  { name: "Kentucky Peerless Double Oak", price: 79, tier: 9, category: "Bourbon", favorite: true },
+  { name: "Barrell Seagrass", price: 80, tier: 9, category: "Rye", favorite: true },
+  { name: "GlenDronach Revival 15", price: 100, tier: 9, category: "Single Malt", favorite: true },
+
+  // Tier 8.5
+  { name: "Stranahan's Single Malt", price: 44, tier: 8.5, category: "Single Malt" },
+  { name: "Old Forester 1920 Prohibition", price: 47, tier: 8.5, category: "Bourbon", favorite: true },
+  { name: "WhistlePig PiggyBack", price: 48, tier: 8.5, category: "Rye", favorite: true },
+  { name: "Wild Turkey Rare Breed", price: 50, tier: 8.5, category: "Bourbon" },
+  { name: "Maker's Mark 46 Cask", price: 55, tier: 8.5, category: "Bourbon", favorite: true },
+  { name: "JD Single Barrel BP", price: 55, tier: 8.5, category: "Bourbon" },
+  { name: "Baker's Single Barrel 7yr", price: 60, tier: 8.5, category: "Bourbon" },
+  { name: "Larceny Barrel Proof (A123)", price: 61, tier: 8.5, category: "Bourbon", favorite: true },
+  { name: "Maker's Wood Finish BR-22A", price: 72, tier: 8.5, category: "Bourbon" },
+  { name: "Barrell 6yr Cask Strength (035)", price: 86, tier: 8.5, category: "Bourbon" },
+
+  // Tier 8
+  { name: "Kirkland Signature Single Barrel", price: 25, tier: 8, category: "Bourbon" },
+  { name: "Jack Daniel's Bonded", price: 30, tier: 8, category: "Bourbon", favorite: true },
+  { name: "Eagle Rare", price: 33, tier: 8, category: "Bourbon" },
+  { name: "Four Roses Single Barrel", price: 40, tier: 8, category: "Bourbon", favorite: true },
+  { name: "Knob Creek Bourbon × Rye", price: 45, tier: 8, category: "Blends" },
+  { name: "Wild Turkey 101 8yr", price: 46, tier: 8, category: "Bourbon" },
+  { name: "1792 Full Proof", price: 50, tier: 8, category: "Bourbon" },
+  { name: "Old Emmer Cask Strength", price: 50, tier: 8, category: "Bourbon" },
+  { name: "Blue Note Juke Joint Uncut", price: 53, tier: 8, category: "Bourbon" },
+  { name: "Sweetens Cove Kennessee", price: 54, tier: 8, category: "Bourbon" },
+  { name: "George Dickel Single Barrel 15yo", price: 55, tier: 8, category: "Bourbon" },
+  { name: "JD Heritage SB Toasted", price: 56, tier: 8, category: "Bourbon" },
+  { name: "Russell's Reserve Single Barrel", price: 57, tier: 8, category: "Bourbon" },
+  { name: "Nelson Bros Reserve", price: 57, tier: 8, category: "Bourbon" },
+  { name: "Bib & Tucker 6yr", price: 60, tier: 8, category: "Bourbon" },
+  { name: "Elijah Craig Barrel Proof", price: 60, tier: 8, category: "Bourbon" },
+  { name: "Old Ezra 7yr Barrel Strength", price: 60, tier: 8, category: "Bourbon" },
+  { name: "Maker's LRS 02/25 Mocha", price: 60, tier: 8, category: "Bourbon" },
+  { name: "Knob Creek 12", price: 65, tier: 8, category: "Bourbon" },
+  { name: "WhistlePig 10yr Rye", price: 70, tier: 8, category: "Rye" },
+  { name: "Sagamore Rye Cask Strength", price: 70, tier: 8, category: "Rye" },
+  { name: "Blackened Rye Double Cask", price: 70, tier: 8, category: "Rye" },
+  { name: "Barrell NY '26", price: 70, tier: 8, category: "Rye" },
+  { name: "Barrell Dovetail", price: 72, tier: 8, category: "Bourbon" },
+  { name: "Rough Rider Happy Wanderer", price: 75, tier: 8, category: "Rye" },
+  { name: "Barrell Vantage", price: 80, tier: 8, category: "Bourbon" },
+  { name: "Hibiki", price: 85, tier: 8, category: "Japanese" },
+  { name: "Barrell New Year", price: 89, tier: 8, category: "Bourbon" },
+
+  // Tier 7.5
+  { name: "Jim Beam Bonded", price: 22, tier: 7.5, category: "Bourbon" },
+  { name: "Larceny", price: 23, tier: 7.5, category: "Bourbon" },
+  { name: "Buffalo Trace", price: 24, tier: 7.5, category: "Bourbon" },
+  { name: "Elijah Craig Small Batch", price: 25, tier: 7.5, category: "Bourbon" },
+  { name: "George Dickel 8yr", price: 30, tier: 7.5, category: "Bourbon" },
+  { name: "1792 Small Batch", price: 30, tier: 7.5, category: "Bourbon" },
+  { name: "Sazerac Rye", price: 30, tier: 7.5, category: "Rye" },
+  { name: "Traveler's", price: 30, tier: 7.5, category: "Bourbon" },
+  { name: "Russell's Reserve 10yr", price: 34, tier: 7.5, category: "Bourbon" },
+  { name: "Heaven's Door", price: 39, tier: 7.5, category: "Bourbon" },
+  { name: "Pikesville Rye", price: 47, tier: 7.5, category: "Rye" },
+  { name: "Wild Turkey Rare Breed Rye", price: 48, tier: 7.5, category: "Rye" },
+  { name: "Frey Ranch Straight Rye", price: 51, tier: 7.5, category: "Rye" },
+  { name: "Wilderness Trail Yellow Label", price: 54, tier: 7.5, category: "Bourbon" },
+  { name: "Blade and Bow", price: 55, tier: 7.5, category: "Bourbon" },
+  { name: "Barrell Foundation", price: 55, tier: 7.5, category: "Bourbon" },
+  { name: "John J Bowman Single Barrel", price: 57, tier: 7.5, category: "Bourbon" },
+  { name: "Uncle Nearest Straight Rye", price: 57, tier: 7.5, category: "Rye" },
+
+  // Tier 7
+  { name: "Jack Daniel's Bonded Rye", price: 29, tier: 7, category: "Rye" },
+  { name: "Bernheim Original Wheat", price: 33, tier: 7, category: "Bourbon" },
+  { name: "Smoke Wagon Straight Bourbon", price: 34, tier: 7, category: "Bourbon" },
+  { name: "Breckenridge", price: 37, tier: 7, category: "Bourbon" },
+  { name: "Legent", price: 40, tier: 7, category: "Bourbon" },
+  { name: "Woodford Double Oak", price: 40, tier: 7, category: "Bourbon" },
+  { name: "Michter's US*1", price: 45, tier: 7, category: "Bourbon" },
+  { name: "Angel's Envy", price: 50, tier: 7, category: "Bourbon" },
+  { name: "Heaven Hill Bottled in Bond 7", price: 50, tier: 7, category: "Bourbon" },
+  { name: "Knob Creek Single Barrel 9yr", price: 50, tier: 7, category: "Bourbon" },
+  { name: "Garrison Bros", price: 72, tier: 7, category: "Bourbon" },
+
+  // Tier 6.5
+  { name: "Evan Williams Single Barrel", price: 26, tier: 6.5, category: "Bourbon" },
+  { name: "Woodinville Straight Bourbon", price: 40, tier: 6.5, category: "Bourbon" },
+  { name: "Basil Hayden", price: 40, tier: 6.5, category: "Bourbon" },
+  { name: "Old Overholt Bonded", price: null, tier: 6.5, category: "Rye" },
+
+  // Tier 6
+  { name: "Old Forester Signature", price: 16, tier: 6, category: "Bourbon" },
+  { name: "Ancient Age", price: 21, tier: 6, category: "Bourbon", handle: true },
+  { name: "Four Roses Yellow Label", price: 23, tier: 6, category: "Bourbon" },
+
+  // Unrated
+  { name: "Ezra Brooks 99 Rye", price: 25, tier: null, category: "Rye" },
+  { name: "Blanton's", price: 120, tier: null, category: "Bourbon" },
+  { name: "Old Elk Port Cask", price: 125, tier: null, category: "Bourbon" },
+];
+
+// Value thresholds: 25th percentile per tier, only for tiers with enough bottles
+const VALUE_THRESHOLDS = {
+  8.5: 47,
+  8: 50,
+  7.5: 25,
+  7: 33,
+};
+
+const TIER_LABELS = {
+  10: "Benchmark",
+  9: "Exceptional",
+  8.5: "Excellent",
+  8: "Very Good",
+  7.5: "Worthy Buys",
+  7: "Passable",
+  6.5: "Below Par",
+  6: "Bottom Shelf",
+  null: "Unrated",
+};
+
+function tierScoreClass(tier) {
+  if (tier === null) return "low";
+  if (tier <= 6.5) return "low";
+  if (tier % 1 !== 0) return "half";
+  return "";
+}
+
+function formatTier(tier) {
+  if (tier === null) return "—";
+  return Number.isInteger(tier) ? tier.toString() : tier.toFixed(1);
+}
+
+function isValue(bottle) {
+  if (bottle.price === null) return false;
+  const threshold = VALUE_THRESHOLDS[bottle.tier];
+  return threshold !== undefined && bottle.price <= threshold;
+}
+
+function renderPrice(bottle) {
+  if (bottle.price === null) {
+    return '<div class="bottle-price"><span class="mp">MP</span></div>';
+  }
+  const handle = bottle.handle ? '<span class="handle">Handle</span>' : '';
+  return `<div class="bottle-price">$${bottle.price}${handle}</div>`;
+}
+
+function renderBottle(bottle) {
+  const valueTag = isValue(bottle) ? '<span class="value-badge">Value</span>' : '';
+  const favTag = bottle.favorite ? '<span class="fav-badge">★ Favorite</span>' : '';
+  return `
+    <div class="bottle" data-category="${bottle.category}" data-favorite="${bottle.favorite ? 'true' : 'false'}" data-name="${bottle.name.toLowerCase()}">
+      <div class="bottle-main">
+        <div class="bottle-name">${bottle.name}</div>
+        <div class="bottle-tags">
+          <span class="category">${bottle.category}</span>
+          ${favTag}
+          ${valueTag}
+        </div>
+      </div>
+      ${renderPrice(bottle)}
+    </div>
+  `;
+}
+
+function renderTierList() {
+  // Group by tier
+  const tiers = {};
+  DATA.forEach(b => {
+    const key = b.tier === null ? 'unrated' : b.tier;
+    if (!tiers[key]) tiers[key] = [];
+    tiers[key].push(b);
+  });
+
+  // Sort tier keys descending; unrated last
+  const tierKeys = Object.keys(tiers).filter(k => k !== 'unrated')
+    .map(Number).sort((a, b) => b - a).map(String);
+  if (tiers.unrated) tierKeys.push('unrated');
+
+  const container = document.getElementById('tier-list');
+  container.innerHTML = tierKeys.map(key => {
+    const tierVal = key === 'unrated' ? null : parseFloat(key);
+    const bottles = tiers[key].slice().sort((a, b) => {
+      if (a.price === null) return 1;
+      if (b.price === null) return -1;
+      return a.price - b.price;
+    });
+    const label = TIER_LABELS[tierVal] || "";
+    return `
+      <section class="tier-section" data-tier="${key}">
+        <div class="tier-header">
+          <div class="tier-score ${tierScoreClass(tierVal)}">${formatTier(tierVal)}</div>
+          <div class="tier-meta">
+            <div class="tier-label">${label}</div>
+            <div class="tier-count">${bottles.length} bottle${bottles.length !== 1 ? 's' : ''}</div>
+          </div>
+        </div>
+        <div class="bottles">
+          ${bottles.map(renderBottle).join('')}
+        </div>
+      </section>
+    `;
+  }).join('');
+}
+
+// Filters
+let activeCategory = 'all';
+let favoriteOnly = false;
+let searchTerm = '';
+
+function applyFilters() {
+  const sections = document.querySelectorAll('.tier-section');
+  let totalVisible = 0;
+
+  sections.forEach(section => {
+    const bottles = section.querySelectorAll('.bottle');
+    let visibleCount = 0;
+    bottles.forEach(bottle => {
+      const cat = bottle.dataset.category;
+      const name = bottle.dataset.name;
+      const isFav = bottle.dataset.favorite === 'true';
+      const catMatch = activeCategory === 'all' || cat === activeCategory;
+      const searchMatch = !searchTerm || name.includes(searchTerm);
+      const favMatch = !favoriteOnly || isFav;
+      const show = catMatch && searchMatch && favMatch;
+      bottle.classList.toggle('hidden', !show);
+      if (show) visibleCount++;
+    });
+    section.classList.toggle('hidden', visibleCount === 0);
+    totalVisible += visibleCount;
+  });
+
+  // Empty state
+  let empty = document.querySelector('.empty');
+  if (totalVisible === 0) {
+    if (!empty) {
+      empty = document.createElement('div');
+      empty.className = 'empty';
+      empty.textContent = 'No bottles match your filters.';
+      document.getElementById('tier-list').appendChild(empty);
+    }
+  } else if (empty) {
+    empty.remove();
+  }
+
+  const status = document.getElementById('filter-status');
+  if (status) status.textContent = `${totalVisible} bottle${totalVisible === 1 ? '' : 's'} shown.`;
+}
+
+function readURLState() {
+  const params = new URLSearchParams(window.location.search);
+  activeCategory = params.get('cat') || 'all';
+  favoriteOnly = params.get('fav') === '1';
+  searchTerm = (params.get('q') || '').toLowerCase().trim();
+}
+
+function syncURL() {
+  const params = new URLSearchParams();
+  if (activeCategory !== 'all') params.set('cat', activeCategory);
+  if (favoriteOnly) params.set('fav', '1');
+  if (searchTerm) params.set('q', searchTerm);
+  const qs = params.toString();
+  window.history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : ''));
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderTierList();
+  readURLState();
+
+  document.querySelectorAll('[data-filter="category"]').forEach(b => {
+    const selected = b.dataset.value === activeCategory;
+    b.classList.toggle('active', selected);
+    b.setAttribute('aria-pressed', String(selected));
+  });
+  const favBtn = document.querySelector('[data-filter="favorite"]');
+  if (favBtn) {
+    favBtn.classList.toggle('active', favoriteOnly);
+    favBtn.setAttribute('aria-pressed', String(favoriteOnly));
+  }
+  const searchInput = document.getElementById('search');
+  if (searchTerm) searchInput.value = searchTerm;
+  applyFilters();
+
+  document.querySelectorAll('[data-filter="category"]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-filter="category"]').forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
+      activeCategory = btn.dataset.value;
+      syncURL();
+      applyFilters();
+    });
+  });
+
+  document.querySelectorAll('[data-filter="favorite"]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      favoriteOnly = !favoriteOnly;
+      btn.classList.toggle('active', favoriteOnly);
+      btn.setAttribute('aria-pressed', String(favoriteOnly));
+      syncURL();
+      applyFilters();
+    });
+  });
+
+  document.getElementById('search').addEventListener('input', e => {
+    searchTerm = e.target.value.toLowerCase().trim();
+    syncURL();
+    applyFilters();
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQL Risk Lab | WKS Projects</title>
+  <meta name="description" content="PostgreSQL risk analysis lab with synthetic abuse scenarios, 15 investigation queries, and a public Olist marketplace-integrity case study.">
+  <meta name="theme-color" content="#f7f8fa">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SQL Risk Lab">
+  <meta property="og:description" content="Synthetic risk lab, 15 SQL investigation queries, and Olist marketplace integrity outputs using review queues and explainable flags.">
+  <meta property="og:url" content="https://wksprojects.com/sql-risk-lab/">
+  <meta property="og:site_name" content="WKS Projects">
+  <meta property="og:image" content="https://wksprojects.com/assets/sql-risk-lab-og.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SQL Risk Lab">
+  <meta name="twitter:description" content="Synthetic risk lab, 15 SQL investigation queries, and Olist marketplace integrity outputs using review queues and explainable flags.">
+  <meta name="twitter:image" content="https://wksprojects.com/assets/sql-risk-lab-og.png">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"><link rel="stylesheet" href="/redesign.css"></head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a><header class="site-header"><nav class="nav" aria-label="Primary navigation"><a class="brand" href="/" aria-label="WKS Projects home">WKS<span class="brand-period">.</span></a><a class="nav-end" href="https://github.com/wksprojects">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+
+  <main class="subpage-main" id="main">
+    <section class="subpage-hero">
+      <a class="back-link" href="/#case-studies">Back to Case Studies</a>
+      <p class="eyebrow">SQL Risk Lab</p>
+      <h1>Risk-analysis queries, review queues, and marketplace-integrity triage.</h1>
+      <p class="lede">
+        A public-safe PostgreSQL lab for synthetic fraud, abuse, diversion,
+        chargeback, shared-identifier, and fake-watchlist scenarios, paired
+        with a real-data Olist marketplace case study.
+      </p>
+      <p class="lede lede-secondary">
+        The project separates synthetic platform-abuse scenarios from the Olist marketplace
+        case study, then turns both into review queues and explainable flags.
+      </p>
+
+      <div class="project-summary-grid">
+        <div class="summary-panel">
+          <p>
+            The synthetic lab models accounts, orders, assets, activations, transfers,
+            abuse reports, chargebacks, shared identifiers, fake watchlists, and
+            deterministic review scoring. The query library moves from coverage checks
+            into investigation patterns and explainable priority bands.
+          </p>
+          <p>
+            The Olist companion applies the same review-queue pattern to public data
+            and writes eight output files for order integrity, seller rollups, route
+            risk, low-review patterns, payment review, category risk, and summary metrics.
+          </p>
+        </div>
+
+        <div class="detail-panel" aria-label="Project facts">
+          <dl class="fact-list">
+            <div>
+              <dt>Data</dt>
+              <dd>Synthetic platform-risk data plus public Olist marketplace data.</dd>
+            </div>
+            <div>
+              <dt>SQL</dt>
+              <dd>15 reusable queries using CTEs, joins, windows, intervals, views, and scoring logic.</dd>
+            </div>
+            <div>
+              <dt>Artifacts</dt>
+              <dd>Schema ERD, case walkthroughs, representative snippets, Olist results guide.</dd>
+            </div>
+            <div>
+              <dt>Position</dt>
+              <dd>Scores prioritize review. They are not conclusions or enforcement decisions.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="metrics-strip" aria-label="SQL Risk Lab and Olist case study metrics">
+        <div class="metric-card">
+          <strong>99,441</strong>
+          <span>Olist orders</span>
+        </div>
+        <div class="metric-card">
+          <strong>3,095</strong>
+          <span>Sellers</span>
+        </div>
+        <div class="metric-card">
+          <strong>8,349</strong>
+          <span>Medium-plus queued orders</span>
+        </div>
+        <div class="metric-card">
+          <strong>1</strong>
+          <span>High-priority seller (20+ orders)</span>
+        </div>
+        <div class="metric-card">
+          <strong>39</strong>
+          <span>Medium-priority sellers (20+ orders)</span>
+        </div>
+        <div class="metric-card">
+          <strong>15</strong>
+          <span>Synthetic-lab SQL queries</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="subpage-section">
+      <h2>Workflow</h2>
+      <div class="workflow-grid">
+        <article class="workflow-step">
+          <span>01</span>
+          <h3>Model Entities</h3>
+          <p>Define accounts, orders, assets, activations, transfers, reports, chargebacks, identifiers, and watchlist tables.</p>
+        </article>
+        <article class="workflow-step">
+          <span>02</span>
+          <h3>Generate And Load</h3>
+          <p>Create controlled synthetic records, validate coverage, and load PostgreSQL tables and views.</p>
+        </article>
+        <article class="workflow-step">
+          <span>03</span>
+          <h3>Investigate With SQL</h3>
+          <p>Use query patterns for clusters, mismatches, velocity, transfers, reports, disputes, and movement paths.</p>
+        </article>
+        <article class="workflow-step">
+          <span>04</span>
+          <h3>Score Review Queue</h3>
+          <p>Materialize explainable priority scores with flags and supporting counts for analyst review.</p>
+        </article>
+        <article class="workflow-step">
+          <span>05</span>
+          <h3>Apply To Public Data</h3>
+          <p>Run the workflow on Olist marketplace data and document where the signals support review, not conclusions.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="subpage-section">
+      <h2>Two Data Tracks</h2>
+      <div class="scope-grid">
+        <article class="scope-box">
+          <h3>Synthetic Risk Lab</h3>
+          <p>
+            Explicitly models fraud, abuse, diversion-style movement, shared identifiers,
+            chargebacks, support-language clustering, and fake watchlist workflows with
+            invented records only.
+          </p>
+        </article>
+        <article class="scope-box">
+          <h3>Olist Marketplace Case Study</h3>
+          <p>
+            Applies the review-queue pattern to public marketplace data for fulfillment,
+            seller quality, low-review patterns, route risk, payment review, and category
+            triage without fraud labels.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="subpage-section">
+      <h2>Reviewer Path</h2>
+      <div class="query-grid">
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/sql-risk-lab/blob/main/outputs/summary.md" target="_blank" rel="noreferrer"><code>outputs/summary.md</code></a>
+          <h3>Start Here</h3>
+          <p>Compact summary of the lab, query library, generated review queue, and public-data case outputs.</p>
+        </article>
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/sql-risk-lab/blob/main/docs/query_snippets.md" target="_blank" rel="noreferrer"><code>docs/query_snippets.md</code></a>
+          <h3>Query Snippets</h3>
+          <p>Short SQL examples for shared identifiers, activation mismatch, transfers, chargebacks, and explainability.</p>
+        </article>
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/sql-risk-lab/blob/main/docs/case_walkthroughs.md" target="_blank" rel="noreferrer"><code>docs/case_walkthroughs.md</code></a>
+          <h3>Case Walkthroughs</h3>
+          <p>Public-safe examples showing how raw rows become reviewable signals with flags and context.</p>
+        </article>
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/sql-risk-lab/blob/main/sql/30_review_queue.sql" target="_blank" rel="noreferrer"><code>sql/30_review_queue.sql</code></a>
+          <h3>Scoring Output</h3>
+          <p>Materialized queue logic that combines account and asset flags into transparent priority bands.</p>
+        </article>
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/sql-risk-lab/tree/main/case_studies/olist_marketplace_integrity/results" target="_blank" rel="noreferrer"><code>case_studies/.../results/</code></a>
+          <h3>Olist Results</h3>
+          <p>Generated CSV outputs for order queue, seller rollup, route risk, low-review, payment, and category review.</p>
+        </article>
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/sql-risk-lab/blob/main/docs/assumptions_limitations.md" target="_blank" rel="noreferrer"><code>docs/assumptions_limitations.md</code></a>
+          <h3>Interpretation Guardrails</h3>
+          <p>Explains what the scores can and cannot support, especially for public data without abuse labels.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="subpage-section">
+      <h2>Representative Queries</h2>
+      <div class="query-grid">
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/sql-risk-lab/blob/main/sql/queries/03_shared_identifier_clusters.sql" target="_blank" rel="noreferrer"><code>03_shared_identifier_clusters.sql</code></a>
+          <h3>Shared Identifier Clusters</h3>
+          <p>Find accounts sharing payment, device, phone, email, address, support-language, or reseller identifiers.</p>
+        </article>
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/sql-risk-lab/blob/main/sql/queries/05_ship_activate_country_mismatch.sql" target="_blank" rel="noreferrer"><code>05_ship_activate_country_mismatch.sql</code></a>
+          <h3>Ship-To / Activate-In Mismatch</h3>
+          <p>Compare fulfillment geography against latest activation location to surface records needing review.</p>
+        </article>
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/sql-risk-lab/blob/main/sql/queries/06_bulk_orders_short_window.sql" target="_blank" rel="noreferrer"><code>06_bulk_orders_short_window.sql</code></a>
+          <h3>Bulk Ordering</h3>
+          <p>Detect concentrated ordering behavior inside short windows by account, country, channel, or node.</p>
+        </article>
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/sql-risk-lab/blob/main/sql/queries/07_rapid_asset_transfers.sql" target="_blank" rel="noreferrer"><code>07_rapid_asset_transfers.sql</code></a>
+          <h3>Rapid Transfers</h3>
+          <p>Identify assets transferred shortly after purchase, especially when combined with location or report flags.</p>
+        </article>
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/sql-risk-lab/blob/main/sql/queries/09_chargebacks_by_age_country_channel_node.sql" target="_blank" rel="noreferrer"><code>09_chargebacks_by_age_country_channel_node.sql</code></a>
+          <h3>Chargeback Patterns</h3>
+          <p>Group payment disputes by account age, country, order channel, and shipping node.</p>
+        </article>
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/sql-risk-lab/blob/main/sql/queries/11_diversion_style_movement_paths.sql" target="_blank" rel="noreferrer"><code>11_diversion_style_movement_paths.sql</code></a>
+          <h3>Diversion-Style Movement</h3>
+          <p>Trace legal purchase paths followed by suspicious transfer, activation, resale, or movement patterns.</p>
+        </article>
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/sql-risk-lab/blob/main/sql/queries/15_risk_score_explainability.sql" target="_blank" rel="noreferrer"><code>15_risk_score_explainability.sql</code></a>
+          <h3>Score Explainability</h3>
+          <p>Show which flags contributed to a priority score so queued records remain reviewable.</p>
+        </article>
+        <article class="query-card">
+          <a href="https://github.com/wksprojects/sql-risk-lab/blob/main/case_studies/olist_marketplace_integrity/sql/00_build_views.sql" target="_blank" rel="noreferrer"><code>v_order_integrity_queue</code></a>
+          <h3>Olist Order Queue</h3>
+          <p>Rank public marketplace orders by fulfillment, review, value, payment, and status signals.</p>
+        </article>
+      </div>
+
+      <div class="code-panel" aria-label="Example scoring logic">
+        <pre><code>CASE
+  WHEN priority_score &gt;= 90 THEN 'critical'
+  WHEN priority_score &gt;= 60 THEN 'high'
+  WHEN priority_score &gt;= 35 THEN 'medium'
+  ELSE 'low'
+END AS priority_band</code></pre>
+      </div>
+    </section>
+
+    <section class="subpage-section">
+      <h2>Outputs</h2>
+      <div class="output-grid">
+        <article class="output-card">
+          <h3>Review Queue</h3>
+          <p>Priority-ranked account, asset, order, and seller records with explainable flags and supporting fields.</p>
+        </article>
+        <article class="output-card">
+          <h3>Seller Rollup</h3>
+          <p>Seller-level aggregation for order volume, delivery friction, review outcomes, and triage priority.</p>
+        </article>
+        <article class="output-card">
+          <h3>Route Risk</h3>
+          <p>Late-delivery and fulfillment-risk patterns by seller, customer geography, and route-like combinations.</p>
+        </article>
+        <article class="output-card">
+          <h3>Low-Review Patterns</h3>
+          <p>Review outcomes connected to delivery delay, fulfillment status, and order complexity.</p>
+        </article>
+        <article class="output-card">
+          <h3>Payment Review</h3>
+          <p>Installment and payment-pattern slices used for marketplace operations review, not fraud labeling.</p>
+        </article>
+        <article class="output-card">
+          <h3>Category Risk</h3>
+          <p>Category-level fulfillment and customer-impact patterns for operational prioritization.</p>
+        </article>
+        <article class="output-card">
+          <h3>Case Walkthroughs</h3>
+          <p>Short examples showing how raw records become reviewable signals without becoming enforcement findings.</p>
+        </article>
+        <article class="output-card">
+          <h3>Schema And Snippets</h3>
+          <p>Schema ERD and representative query snippets for quick review of the data model and SQL patterns.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="subpage-section">
+      <h2>Scope And Limitations</h2>
+      <div class="scope-grid">
+        <article class="scope-box">
+          <h3>Synthetic Lab</h3>
+          <p>
+            Synthetic scenarios demonstrate explicit fraud, abuse, diversion, and
+            fake-watchlist workflows. All entities, identifiers, countries, resellers,
+            and watchlist records are invented for public-safe analysis.
+          </p>
+        </article>
+        <article class="scope-box">
+          <h3>Olist Case Study</h3>
+          <p>
+            Olist contains public marketplace records, not confirmed fraud labels.
+            The case study supports integrity and operations review: fulfillment,
+            seller quality, low reviews, payments, categories, and triage.
+          </p>
+        </article>
+        <article class="scope-box">
+          <h3>Scoring</h3>
+          <p>
+            Scores are deterministic prioritization aids. They surface records for
+            human review and do not establish misconduct or prescribe enforcement.
+          </p>
+        </article>
+        <article class="scope-box">
+          <h3>Public Safety</h3>
+          <p>
+            The project avoids real customer data, real sanctions lists, denied-party
+            data, geolocation intelligence, or evasion guidance.
+          </p>
+        </article>
+      </div>
+
+      <div class="actions">
+        <a href="https://github.com/wksprojects/sql-risk-lab" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="footer-inner"><a class="brand" href="/">WKS<span class="brand-period">.</span></a><p>Projects & case studies</p></div></footer>
+</body>
+</html>

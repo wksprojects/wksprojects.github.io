@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Whiskey ratings index preview</title>
+  <desc id="desc">Dark whiskey ratings page preview with tier labels, category filters, bottle rows, prices, and value flags.</desc>
+  <defs>
+    <radialGradient id="warm-glow" cx="28%" cy="8%" r="70%">
+      <stop offset="0%" stop-color="#5b351d" stop-opacity="0.78"/>
+      <stop offset="52%" stop-color="#24170f" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#0d0907"/>
+    </radialGradient>
+    <linearGradient id="panel" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#16100c"/>
+      <stop offset="100%" stop-color="#0b0806"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="22" stdDeviation="22" flood-color="#000000" flood-opacity="0.38"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="675" fill="#0d0907"/>
+  <rect width="1200" height="675" fill="url(#warm-glow)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="72" y="52" width="1056" height="571" rx="24" fill="url(#panel)" stroke="#34251b" stroke-width="2"/>
+    <rect x="72" y="52" width="1056" height="62" rx="24" fill="#120c09"/>
+    <rect x="72" y="88" width="1056" height="26" fill="#120c09"/>
+    <circle cx="110" cy="84" r="9" fill="#b8703a"/>
+    <circle cx="140" cy="84" r="9" fill="#d4a24a"/>
+    <circle cx="170" cy="84" r="9" fill="#8fb84e"/>
+
+    <text x="112" y="158" fill="#d4a24a" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="5">A DRINKER'S INDEX</text>
+    <text x="112" y="238" fill="#f2e6d4" font-family="Georgia, 'Times New Roman', serif" font-size="74" font-weight="400">
+      Whiskey, <tspan fill="#f2c068" font-style="italic">rated.</tspan>
+    </text>
+    <text x="114" y="284" fill="#a89680" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-style="italic">
+      Scores across bourbon, rye, single malt, and beyond.
+    </text>
+    <line x1="112" y1="326" x2="1088" y2="326" stroke="#2a2019" stroke-width="2"/>
+
+    <g font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700">
+      <text x="112" y="374" fill="#5c4d3e" letter-spacing="3">CATEGORY</text>
+      <rect x="248" y="344" width="66" height="44" rx="22" fill="#d4a24a"/>
+      <text x="274" y="373" fill="#0d0907" text-anchor="middle">All</text>
+      <rect x="330" y="344" width="116" height="44" rx="22" fill="none" stroke="#34251b"/>
+      <text x="388" y="373" fill="#a89680" text-anchor="middle">Bourbon</text>
+      <rect x="462" y="344" width="76" height="44" rx="22" fill="none" stroke="#34251b"/>
+      <text x="500" y="373" fill="#a89680" text-anchor="middle">Rye</text>
+      <rect x="554" y="344" width="132" height="44" rx="22" fill="none" stroke="#34251b"/>
+      <text x="620" y="373" fill="#a89680" text-anchor="middle">Single Malt</text>
+      <rect x="704" y="344" width="120" height="44" rx="22" fill="none" stroke="#34251b"/>
+      <text x="764" y="373" fill="#a89680" text-anchor="middle">Japanese</text>
+    </g>
+
+    <g transform="translate(112 430)">
+      <text x="0" y="72" fill="#f2c068" font-family="Georgia, 'Times New Roman', serif" font-size="92">10</text>
+      <text x="110" y="42" fill="#f2e6d4" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-style="italic">Benchmark</text>
+      <text x="112" y="76" fill="#5c4d3e" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="3">1 BOTTLE</text>
+      <rect x="296" y="8" width="680" height="92" fill="#211710" stroke="#34251b"/>
+      <text x="328" y="60" fill="#f2e6d4" font-family="Georgia, 'Times New Roman', serif" font-size="28">Henry McKenna</text>
+      <text x="764" y="60" fill="#d4a24a" font-family="Georgia, 'Times New Roman', serif" font-size="32">$56</text>
+      <rect x="838" y="34" width="104" height="28" rx="4" fill="none" stroke="#d4a24a"/>
+      <text x="890" y="54" fill="#f2c068" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="800" text-anchor="middle">FAVORITE</text>
+    </g>
+
+    <g transform="translate(112 548)">
+      <text x="0" y="66" fill="#f2c068" font-family="Georgia, 'Times New Roman', serif" font-size="80">9</text>
+      <text x="88" y="36" fill="#f2e6d4" font-family="Georgia, 'Times New Roman', serif" font-size="26" font-style="italic">Exceptional</text>
+      <rect x="296" y="0" width="680" height="72" fill="#18110d" stroke="#34251b"/>
+      <text x="328" y="45" fill="#f2e6d4" font-family="Georgia, 'Times New Roman', serif" font-size="24">E.H. Taylor Small Batch</text>
+      <text x="785" y="45" fill="#d4a24a" font-family="Georgia, 'Times New Roman', serif" font-size="28">$70</text>
+      <rect x="856" y="22" width="86" height="24" rx="4" fill="none" stroke="#8fb84e"/>
+      <text x="899" y="39" fill="#8fb84e" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800" text-anchor="middle">VALUE</text>
+    </g>
+  </g>
+</svg>
